@@ -79,6 +79,7 @@ body {
 
 .listing-link {
     text-decoration: none;
+    color: inherit;
 }
 
 .card-img-overlay {
@@ -114,4 +115,57 @@ body {
 .show-card {
     padding-left: 0;
     padding-right: 0;
+}
+
+/* Mapbox CSS */
+#map {
+    height: 400px;
+    width: 80vh;
+}
+
+#filters {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    justify-content: space-between;
+    margin-left: 1rem;
+}
+
+.filter {
+    text-align: center;
+    margin-right: 2rem;
+    opacity: 0.7;
+}
+
+.filter:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.filter p {
+    font-size: 0.8rem;
+}
+
+.search-input{
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+    font-size: 1rem;
+}
+
+.search-btn{
+    background-color: #fe424d;
+    color: white;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem
+}
+
+.search-btn:hover{
+    background-color: #fe424d;
+    color: white;
+    opacity: 0.8;
+}
+
+.search-btn i{
+    display: inline;
+    margin-right: 0.5rem;
 }

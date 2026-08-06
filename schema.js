@@ -10,7 +10,19 @@ module.exports.listingSchema = Joi.object({
         image: Joi.object({
             url: Joi.string().allow("", null),
             filename: Joi.string().allow("", null)
-        })
+        }),
+        category: Joi.string()
+            .valid(
+                "trending",
+                "rooms",
+                "iconic-cities",
+                "mountains",
+                "castles",
+                "camping",
+                "farms",
+                "arctic",
+                "deserts"
+            )
     }).required()
 });
 

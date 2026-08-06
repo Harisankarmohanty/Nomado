@@ -20,7 +20,7 @@
                 </div>
                 <div class="mb-3">
                     <label for="image" class="form-label">Upload Listing Image</label>
-                    <input type="file" name="listing[image][url] " class="form-control">
+                    <input type="file" name="listing[image][url]" class="form-control" required>
                 </div>
                 <div class="row">
                     <div class="mb-3 col-md-4">
@@ -42,6 +42,23 @@
                         required>
                     <div class="valid-feedback">Location looks good!</div>
                     <div class="invalid-feedback">Please enter a valid location</div>
+                </div>
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <select name="listing[category]" id="category" class="form-select" required>
+
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="trending">Trending</option>
+                        <option value="rooms">Rooms</option>
+                        <option value="iconic-cities">Iconic Cities</option>
+                        <option value="mountains">Mountains</option>
+                        <option value="castles">Castles</option>
+                        <option value="camping">Camping</option>
+                        <option value="farms">Farms</option>
+                        <option value="arctic">Arctic</option>
+                        <option value="deserts">Deserts</option>
+
+                    </select>
                 </div>
                 <button class="btn btn-dark add-btn mt-3 mb-3">Add</button>
             </form>
