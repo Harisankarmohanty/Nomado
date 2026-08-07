@@ -94,7 +94,9 @@ app.use((req, res, next) => {
 //     let newUser = await User.register(fakeUser, "HelloWorld");
 //     res.send(newUser);
 // });
-
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
