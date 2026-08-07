@@ -31,9 +31,9 @@ module.exports.search = async (req, res) => {
     let dest = req.query.q;
     let allListings = await Listing.find({
         $or: [
-        { location: { $regex: `\\b${dest}\\b`, $options: "i" } },
-        { country: { $regex: `\\b${dest}\\b`, $options: "i" } }
-    ]
+            { location: { $regex: `\\b${dest}\\b`, $options: "i" } },
+            { country: { $regex: `\\b${dest}\\b`, $options: "i" } }
+        ]
     }).collation({ locale: "en", strength: 2 });
     res.render("listings/index.ejs", { allListings });
 }
@@ -95,7 +95,16 @@ module.exports.updateListing = async (req, res) => {
     if (!req.body.listing) {
         throw new ExpressError(400, "Send valid data for listing");
     }
+    let response = await geocodingClient
+        .forwardGeocode({
+            query: req.body.listing.location,
+            limit: 1,
+        })
+        .send();
     let { id } = req.params;
+    if (req.body.listing.location) {
+        req.body.listing.geometry = response.body.features[0].geometry;
+    }
     let listing = await Listing.findByIdAndUpdate(id, { ...req.body.listing });
     if (typeof req.file !== "undefined") {
         let filename = req.file.filename;
